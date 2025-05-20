@@ -1,13 +1,14 @@
 import { HStack, Image } from '@chakra-ui/react'
 import logo from '../assets/Shilan.jpg'
+import ColorModeSwitch from './colorModeSwitch'
 
 const NavBar = () => {
   return (
-<HStack>
+<HStack justifyContent='space-between' padding='10px' >
     <Image src={logo} boxSize={'100px'} />
-    <text>NavBar</text>
+<ColorModeSwitch/>
 </HStack>
   )
 }
 
-export default NavBar
+export default NavBar;
