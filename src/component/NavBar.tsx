@@ -6,7 +6,7 @@ const NavBar = () => {
   return (
 <HStack justifyContent='space-between' padding='10px'>
   
-    <Image src={logo} boxSize='70px' />
+    <Image src={logo} boxSize='50px' />
 <ColorModeSwitch/>
 </HStack>
   )
