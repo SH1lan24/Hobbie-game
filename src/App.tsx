@@ -1,6 +1,7 @@
-import { Button, ButtonGroup, Grid, GridItem } from '@chakra-ui/react'
+import { Button, ButtonGroup, Grid, GridItem, Show } from '@chakra-ui/react'
 import NavBar from './component/NavBar';
 import GameGrid from './component/GameGrid';
+import GenreList from './component/GenreList';
 function App() {
  return<Grid templateAreas={{
     base: `"nav" "main"`,
@@ -9,8 +10,11 @@ function App() {
     <GridItem area='nav'>
       <NavBar/>
     </GridItem>
-      <GridItem area='aside'>Aside  
+       <Show above='lg'>
+      <GridItem area='aside'> 
+       <GenreList /> 
       </GridItem>
+      </Show>
         <GridItem area='main'>
           <GameGrid/>
         </GridItem>

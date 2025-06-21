@@ -12,7 +12,9 @@ const GameGrid = () => {
  <SimpleGrid columns={{sm:1,md:2,lg:3,xl:5}} padding='10px' spacing={10}>
   {isLoading&& 
   Skeletons.map((skeleton)=>(
-    <GameCardContainer>   <GameCardSkeletons key={skeleton} /></GameCardContainer>
+    <GameCardContainer> 
+        <GameCardSkeletons key={skeleton} />
+        </GameCardContainer>
  
   ))}
     {games.map((game) =>
