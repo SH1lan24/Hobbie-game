@@ -1,43 +1,14 @@
-import { useEffect, useState } from "react";
-import apiClient from "../Services/api-client";
-import { CanceledError } from "axios";
+
+import useData from "./useData";
 
 
-interface genre{
+export interface Genre{
     id:number;
     name:string
 }
-interface FetchGenresResponse{
-    count:number;
-    results:genre[]
-}
-const useGenres=()=>{
-     const[genres , setGenres]=useState<genre[]>([]);
- const[error,setError]=useState("");
 
-const[isLoading,setLoading]=useState(false);
- useEffect(() => {
+const useGenres=()=> useData<Genre>('/genres');
 
-const controller=new AbortController();
-     setLoading(true);
-
-     apiClient
-     .get<FetchGenresResponse>("/genres",{signal:controller.signal})
-     .then(res=>{
-        setGenres(res.data.results);
-        setLoading(false);
-    })
-     .catch((err)=>{
-     if(err instanceof CanceledError) return;
-         setError(err.message); 
-         setLoading(false);
-      });
-
-     return()=>controller.abort();
- },[]);
-
-  return {genres,error, isLoading};
-}
 
 export default useGenres;
 
