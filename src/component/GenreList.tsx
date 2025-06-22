@@ -5,7 +5,7 @@ import getCroppedImageUrl from '../Services/image-url';
 import { spin } from '@chakra-ui/react/dist/types/progress/progress.utils';
 
 const GenreList = () => {
-  const {data, isLoading}=useGenres();
+  const {data, isLoading, error}=useGenres();
 
   if (isLoading) return<Spinner/>;
   return (
