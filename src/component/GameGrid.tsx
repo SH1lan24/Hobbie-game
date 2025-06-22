@@ -9,7 +9,7 @@ const GameGrid = () => {
   return (
     <>
     {error&& <Text>{error}</Text>}
- <SimpleGrid columns={{sm:1,md:2,lg:3,xl:5}} padding='10px' spacing={10}>
+ <SimpleGrid columns={{sm:1,md:2,lg:3,xl:5}} padding={'10px'} spacing={3}>
   {isLoading&& 
   Skeletons.map((skeleton)=>(
     <GameCardContainer> 
@@ -17,8 +17,7 @@ const GameGrid = () => {
         </GameCardContainer>
  
   ))}
-    {data.map((game) =>
-  (
+    {data.map((game) =>(
     <GameCardContainer>
       <GameCard key={game.id} game={game} />
     </GameCardContainer>
