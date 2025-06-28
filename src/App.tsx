@@ -4,6 +4,8 @@ import GameGrid from './component/GameGrid';
 import GenreList from './component/GenreList';
 import { useState } from 'react';
 import { Genre } from './hooks/useGenres';
+import PlatformSelector from './component/platformSelector';
+
 function App() {
   const [selectedGenre, setSelectedGenre] = useState<Genre | null>(null);
  return<Grid templateAreas={{
@@ -25,6 +27,7 @@ function App() {
       </GridItem>
       </Show>
         <GridItem area='main'>
+       <PlatformSelector/>
           <GameGrid selectedGenre={selectedGenre} />
         </GridItem>
  </Grid>
