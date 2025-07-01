@@ -13,7 +13,8 @@ import SortSelector from './component/sortSelector';
 
  export interface GameQuery{
    genre:Genre|null,
-   platform:platform|null
+   platform:platform|null,
+   sortOrder: string
  }
 function App() {
   const [gameQuery, setGameQuery] = useState<GameQuery>({} as GameQuery);
@@ -36,7 +37,7 @@ function App() {
         <GridItem area='main'>
           <HStack paddingLeft={2} marginBottom={5}>
        <PlatformSelector selectedPlatform={gameQuery.platform} onSelectedPlatform={(platform)=> setGameQuery({...gameQuery,platform})}/>
-        <SortSelector/>
+        <SortSelector onSelectSortOrder={(sortOrder)=>setGameQuery({...gameQuery,sortOrder})}/>
 </HStack>
           <GameGrid gameQuery={gameQuery} />
         </GridItem>

@@ -1,20 +1,26 @@
 import { Menu, MenuButton, Button, MenuList, MenuItem } from '@chakra-ui/react'
 import React from 'react'
 import { BsChevronDown } from 'react-icons/bs'
+interface props{
+    onSelectSortOrder:(sortorder:string)=>void;
 
-const sortSelector = () => {
+}
+const sortSelector = ({onSelectSortOrder}:props) => {
+    const sortOrders=[
+        {value:'Relevance',label:'Relevance'},
+        {value:'-added',label:'Date added'},
+        {value:'name',label:'Name'},
+        {value:'-released',label:'Release date'},
+        {value:'-metacritic',label:'populerity'},
+        {value:'-rating',label:'Average rating'},
+    ]
   return (
  <Menu>
      <MenuButton as={Button} rightIcon={<BsChevronDown />}>
     order by: Relevance
      </MenuButton>
      <MenuList>
-        <MenuItem>Relevance</MenuItem>
-        <MenuItem>Date added</MenuItem>
-        <MenuItem>Name</MenuItem>
-        <MenuItem>Release date</MenuItem>
-        <MenuItem>populer</MenuItem>
-        <MenuItem> Average rating</MenuItem>
+      {sortOrders.map((order)=><MenuItem onClick={()=>{onSelectSortOrder(order.value)}} key={order.value} value={order.value}>{order.label}</MenuItem>)}
      </MenuList>
  </Menu>
    )
