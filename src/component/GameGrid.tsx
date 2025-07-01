@@ -4,15 +4,15 @@ import GameCard from "./GameCard";
 import GameCardSkeletons from "./GameCardSkeletons";
 import GameCardContainer from "./GameCardContainer";
 import { Genre } from "../hooks/useGenres";
+import { GameQuery } from "../App";
 
 
 
 interface Props {
-  selectedGenre:Genre | null;
-  selectedPlatform:platform | null;
+  gameQuery:GameQuery;
 }
-const GameGrid = ({selectedGenre,selectedPlatform}: Props) => {
-   const {data,error,isLoading}=useGames(selectedGenre,selectedPlatform);
+const GameGrid = ({gameQuery}: Props) => {
+   const {data,error,isLoading}=useGames(gameQuery);
    const Skeletons=[1,2,3,4,5,6];
   return (
     <>
