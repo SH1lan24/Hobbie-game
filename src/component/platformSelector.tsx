@@ -15,7 +15,7 @@ const platformSelector = ({onSelectedPlatform, selectedPlatform}:props) => {
   return (
 <Menu>
     <MenuButton as={Button} rightIcon={<BsChevronDown />}>
-   platform:{selectedPlatform?.name||'All'}
+    {selectedPlatform?.name||'Platforms'}
     </MenuButton>
     <MenuList>{data.map((platform)=><MenuItem onClick={()=> onSelectedPlatform(platform)} key={platform.id}>{platform.name}</MenuItem>)}</MenuList>
 </Menu>
