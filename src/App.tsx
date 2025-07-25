@@ -15,6 +15,7 @@ export interface GameQuery {
   genre: Genre | null;
   Platform: Platform | null;
   sortOrder: string;
+  searchText: string;
 };
 function App() {
 const[gameQuery,setGameQuery]=useState<GameQuery>({} as GameQuery);
@@ -29,7 +30,7 @@ const[gameQuery,setGameQuery]=useState<GameQuery>({} as GameQuery);
     lg: '200px 1fr'
   }} >
     <GridItem area='nav'>
-      <NavBar/>
+      <NavBar onSearch={(searchText)=>setGameQuery({...gameQuery,searchText})}/>
     </GridItem>
        <Show above='lg'>
       <GridItem area='aside' paddingX={5}> 
