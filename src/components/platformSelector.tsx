@@ -1,11 +1,11 @@
 import { Button, Menu, MenuButton, MenuItem, MenuList } from '@chakra-ui/react'
 import { BsChevronDown } from 'react-icons/bs'
 import usePlatforms from '../hooks/usePlatforms';
-import { platform } from '../hooks/useGames';
+import { Platform } from '../hooks/useGames';
 
 interface props{
-  onSelectedPlatform:(platform:platform)=> void;
-  selectedPlatform:platform|null;
+  onSelectedPlatform:(platform:Platform)=> void;
+  selectedPlatform:Platform|null;
 }
 
 const platformSelector = ({onSelectedPlatform, selectedPlatform}:props) => {

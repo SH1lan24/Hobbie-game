@@ -3,7 +3,6 @@ import { Game } from '../hooks/useGames'
 import { Card, CardBody, Heading, Image } from '@chakra-ui/react'
 import PlatformIconList from './PlatformIconList'
 import CriticScore from './CriticScore'
-import { get } from 'immer/dist/internal'
 import getCroppedImageUrl from '../Services/image-url'
 
 interface props{

@@ -1,20 +1,20 @@
-import {  Box, Flex, Grid, GridItem, HStack, Show } from '@chakra-ui/react'
-import NavBar from './component/NavBar';
-import GameGrid from './component/GameGrid';
-import GenreList from './component/GenreList';
+import {  Box, Flex, Grid, GridItem, Show } from '@chakra-ui/react'
+import NavBar from './components/NavBar';
+import GameGrid from './components/GameGrid';
+import GenreList from './components/GenreList';
 import { useState } from 'react';
 import { Genre } from './hooks/useGenres';
-import PlatformSelector from './component/platformSelector';
-import { platform } from './hooks/useGames';
-import SortSelector from './component/sortSelector';
+import PlatformSelector from './components/platformSelector';
+import { Platform } from './hooks/useGames';
+import SortSelector from './components/sortSelector';
 
 
 
 
-export type GameQuery = {
- genre: Genre | null;
- platform: platform | null;
- sortOrder: string;
+export interface GameQuery { 
+  genre: Genre | null;
+  Platform: Platform | null;
+  sortOrder: string;
 };
 function App() {
 const[gameQuery,setGameQuery]=useState<GameQuery>({} as GameQuery);
@@ -39,7 +39,7 @@ const[gameQuery,setGameQuery]=useState<GameQuery>({} as GameQuery);
         <GridItem area='main'>
           <Flex paddingLeft={2} marginBottom={5}>
        <Box marginRight={5}>
-       <PlatformSelector selectedPlatform={gameQuery.platform} onSelectedPlatform={(platform)=> setGameQuery({...gameQuery,platform})}/>
+       <PlatformSelector selectedPlatform={gameQuery.Platform} onSelectedPlatform={(Platform)=> setGameQuery({...gameQuery,Platform})}/>
             </Box>
         <SortSelector sortOrder={gameQuery.sortOrder} onSelectSortOrder={(sortOrder)=>setGameQuery({...gameQuery,sortOrder})}/>
    

@@ -1,4 +1,4 @@
-import useGames, { platform } from "../hooks/useGames";
+import useGames, { Platform } from "../hooks/useGames";
 import { SimpleGrid, Text } from "@chakra-ui/react";
 import GameCard from "./GameCard";
 import GameCardSkeletons from "./GameCardSkeletons";
@@ -8,7 +8,7 @@ import { GameQuery } from "../App";
 
 
 
-interface Props {
+ interface Props {
   gameQuery:GameQuery;
 }
 const GameGrid = ({gameQuery}: Props) => {
