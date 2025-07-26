@@ -13,7 +13,7 @@ const SearchInput = ({onSearch}:Props) => {
     }}>
       <InputGroup>
       <InputLeftElement children={<BsSearch/>}/>
-       <Input ref={ref} borderRadius={20} placeholder='Search games...' variant='filled'/>
+       <Input ref={ref} width='750px' borderRadius={20} placeholder='Search games...' variant='filled'/>
       </InputGroup>
     </form>
   );

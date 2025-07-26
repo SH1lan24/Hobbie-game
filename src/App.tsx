@@ -7,16 +7,12 @@ import { Genre } from './hooks/useGenres';
 import PlatformSelector from './components/platformSelector';
 import { Platform } from './hooks/useGames';
 import SortSelector from './components/sortSelector';
+import { GameQuery } from './hooks/useGames';
+import GameHeading from './components/GameHeading';
 
 
 
 
-export interface GameQuery { 
-  genre: Genre | null;
-  Platform: Platform | null;
-  sortOrder: string;
-  searchText: string;
-};
 function App() {
 const[gameQuery,setGameQuery]=useState<GameQuery>({} as GameQuery);
    return(
@@ -38,13 +34,16 @@ const[gameQuery,setGameQuery]=useState<GameQuery>({} as GameQuery);
       </GridItem>
       </Show>
         <GridItem area='main'>
-          <Flex paddingLeft={2} marginBottom={5}>
-       <Box marginRight={5}>
-       <PlatformSelector selectedPlatform={gameQuery.Platform} onSelectedPlatform={(Platform)=> setGameQuery({...gameQuery,Platform})}/>
-            </Box>
-        <SortSelector sortOrder={gameQuery.sortOrder} onSelectSortOrder={(sortOrder)=>setGameQuery({...gameQuery,sortOrder})}/>
-   
-</Flex>
+          <Box paddingLeft={2}>
+            <GameHeading gameQuery={gameQuery}/>
+            <Flex  marginBottom={5}>
+                   <Box marginRight={5}>
+                   <PlatformSelector selectedPlatform={gameQuery.platform} onSelectedPlatform={(platform)=> setGameQuery({...gameQuery,platform})}/>
+              </Box>
+                    <SortSelector sortOrder={gameQuery.sortOrder} onSelectSortOrder={(sortOrder)=>setGameQuery({...gameQuery,sortOrder})}/>
+               
+            </Flex>
+          </Box>
           <GameGrid gameQuery={gameQuery} />
         </GridItem>
  </Grid>
