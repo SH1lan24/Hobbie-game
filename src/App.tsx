@@ -14,7 +14,7 @@ import GameHeading from './components/GameHeading';
 
 
 function App() {
-const[gameQuery,setGameQuery]=useState<GameQuery>({} as GameQuery);
+const[gameQuery,setGameQuery]=useState<GameQuery>({});
    return(
    <Grid
     templateAreas={{
