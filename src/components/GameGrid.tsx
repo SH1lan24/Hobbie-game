@@ -3,7 +3,7 @@ import { SimpleGrid, Text } from "@chakra-ui/react";
 import GameCard from "./GameCard";
 import GameCardSkeletons from "./GameCardSkeletons";
 import GameCardContainer from "./GameCardContainer";
-import { Genre } from "../hooks/useGenres";
+
 import { GameQuery } from "../hooks/useGames";
 
 
